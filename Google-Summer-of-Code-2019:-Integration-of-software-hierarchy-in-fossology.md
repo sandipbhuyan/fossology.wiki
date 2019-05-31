@@ -6,19 +6,19 @@ The FOSSology system is a combination of agent runs in series to perform a speci
 
 ## Project Goals
 - [ ] Create an agent to integrate software heritage with Fossology
-* Run the fossology agent and get the data from software heritage
-* Store software heritage data in fossology database
-* Show data in FOSSology file browser view
+- [ ] Run the fossology agent and get the data from software heritage
+- [ ] Store software heritage data in fossology database
+- [ ] Show data in FOSSology file browser view
 
 ## Work Flow
  **First Evaluation**
- - Create Software Heritage Agent
-    1. Talk to software heritage people
-    1. Initiate the agent creation
-    1. Agent functionality 
-    1. Hash value calculation 
-    1. Agent creation final step
-    1. Testing and modification
-    1. Resolving issues related to agent
-    1. Pull request merging priority
+ - [ ] Create Software Heritage Agent
+    - [ ] Talk to software heritage people
+    - [ ] Initiate the agent creation
+    - [ ] Agent functionality 
+    - [ ] Hash value calculation 
+    - [ ] Agent creation final step
+    - [ ] Testing and modification
+    - [ ] Resolving issues related to agent
+    - [ ] Pull request merging priority
 
