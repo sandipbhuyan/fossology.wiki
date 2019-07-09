@@ -21,7 +21,7 @@ The FOSSology system is a combination of agent runs in series to perform a speci
     - [X] Testing and modification
     - [ ] Resolving issues related to agent
     - [ ] Pull request merging priority
- **Second Evaluation**
+**Second Evaluation**
 - [x] Run the software heritage agent and get the data from software heritage
 - [x] Store software heritage data in fossology database
    - [x] Make the UI section of the agent
