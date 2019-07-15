@@ -27,9 +27,9 @@ The FOSSology system is a combination of agent runs in series to perform a speci
 - [x] Store software heritage data in fossology database
    - [x] Make the UI section of the agent
    - [x] Make the agent plugin to register it in the UI
-   - [ ] Put a check to stop inserting redundant data
-   - [ ] Insert the data in the license table
-   - [ ] Put the URL in the conf file
+   - [x] Put a check to stop inserting redundant data
+   - [x] Insert the data in the license table
+   - [x] Put the URL in the conf file
    - [ ] pull request murging
 
  **Third Evaluation**
@@ -40,5 +40,4 @@ The FOSSology system is a combination of agent runs in series to perform a speci
 # Pull Requests
 ## Fossology branch
  - [#1370](https://github.com/fossology/fossology/pull/1370)
-## My Fork 
- - [#2](https://github.com/sandipbhuyan/fossology/pull/2)
+ - [#1401](https://github.com/fossology/fossology/pull/1401)
