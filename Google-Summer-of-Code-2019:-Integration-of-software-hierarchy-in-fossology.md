@@ -19,8 +19,8 @@ The FOSSology system is a combination of agent runs in series to perform a speci
     - [x] Hash value calculation 
     - [X] Agent creation final step
     - [X] Testing and modification
-    - [ ] Resolving issues related to agent
-    - [ ] Pull request merging priority
+    - [x] Resolving issues related to agent
+    - [x] Pull request merging priority
 
  **Second Evaluation**
 - [x] Run the software heritage agent and get the data from software heritage
