@@ -50,7 +50,8 @@ The FOSSology system is a combination of agent runs in series to perform a speci
 ## Fork
  - [#3](https://github.com/sandipbhuyan/fossology/pull/3)
 ## Chages Piture
-![License page view](https://www.dropbox.com/s/5i3pmdzjmtn32a9/Screenshot%20from%202019-07-23%2019-02-58.png?dl=0)
-![Upload Page Agent apply](https://www.dropbox.com/s/td49imxthj11wxf/Screenshot%20from%202019-07-23%2019-01-39.png?dl=0)
-![Agent Scheduling page](https://www.dropbox.com/s/5xwu6pi8oeexklu/Screenshot%20from%202019-07-23%2019-00-19.png?dl=0)
-![Info page origin show](https://www.dropbox.com/s/xj0onsudpzm5ujp/Screenshot%20from%202019-07-23%2018-50-08.png?dl=0)
+![License page view](https://drive.google.com/file/d/1l0LffHEc5TVwfGd-nFlLW5uGjzmzyjQD/view?usp=sharing)
+![Schedule Job](https://drive.google.com/file/d/1z7xrAWYMRoYVRHmmMDvY-5fvhC7FqJ4f/view?usp=sharing)
+![Upload Page Agent apply](https://drive.google.com/file/d/1a3DXC0mfxCfKG553VLmVBVejiVUptDSI/view?usp=sharing)
+![Agent Scheduling page](https://drive.google.com/file/d/1GC8pkKF-B7JGe5Cd-jhPJxsNKYLWz_wm/view?usp=sharing)
+![Info page origin show](https://drive.google.com/file/d/1PylANWdtjY-4m8M4Szo52gXqa0ioTlTV/view?usp=sharing)
