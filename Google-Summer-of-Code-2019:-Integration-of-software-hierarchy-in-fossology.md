@@ -49,8 +49,12 @@ The FOSSology system is a combination of agent runs in series to perform a speci
  - [#1401](https://github.com/fossology/fossology/pull/1401)
 ## Fork
  - [#3](https://github.com/sandipbhuyan/fossology/pull/3)
-##Chages Piture
+## Chages Piture
+- Licese Page view
 ![License page view](https://www.dropbox.com/s/5i3pmdzjmtn32a9/Screenshot%20from%202019-07-23%2019-02-58.png?dl=0)
+- Upload Page View
 ![Upload Page Agent apply](https://www.dropbox.com/s/td49imxthj11wxf/Screenshot%20from%202019-07-23%2019-01-39.png?dl=0)
+- Agent Schduling page
 ![Agent run](https://www.dropbox.com/s/5xwu6pi8oeexklu/Screenshot%20from%202019-07-23%2019-00-19.png?dl=0)
+- Fie Info Page
 ![Info page origin show](https://www.dropbox.com/s/xj0onsudpzm5ujp/Screenshot%20from%202019-07-23%2018-50-08.png?dl=0)
