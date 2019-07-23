@@ -12,7 +12,7 @@ The FOSSology system is a combination of agent runs in series to perform a speci
 
 ## Work Flow
  **First Evaluation**
- - [ ] Create Software Heritage Agent
+ - [x] Create Software Heritage Agent
     - [x] Talk to software heritage people
     - [x] Initiate the agent creation
     - [x] Agent functionality 
