@@ -42,7 +42,7 @@ The FOSSology system is a combination of agent runs in series to perform a speci
    - [ ] pull request murging
 
  **Third Evaluation**
-- [ ] Show data in fossology file browser view 
+- [x] Show data in fossology file browser view 
 # Pull Requests
 ## Fossology branch
  - [#1370](https://github.com/fossology/fossology/pull/1370)
