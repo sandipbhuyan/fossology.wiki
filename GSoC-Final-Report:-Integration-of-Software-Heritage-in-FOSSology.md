@@ -7,11 +7,10 @@ In this project, I was working on an agent to integrate the [FOSSology](https://
 
 ![Images Basic Work flow](https://i.ibb.co/nQ0J6YS/Google-Summer-of-Code-Project-Report.png)
 
-You can found my original documents [here](https://docs.google.com/document/d/1j_ttnXc_D-4CHZHl0jvSciwYWYIo7cAY1R7pzR5nq10/edit?usp=sharing) 
-
-You can see my workflow [here](https://github.com/sandipbhuyan/fossology/projects/1)
-
-You can check the Wiki [here](https://github.com/sandipbhuyan/fossology/wiki)
+**Basic Details**
+- [Project Report](https://docs.google.com/document/d/1j_ttnXc_D-4CHZHl0jvSciwYWYIo7cAY1R7pzR5nq10/edit?usp=sharing) 
+- [Workflow](https://github.com/sandipbhuyan/fossology/projects/1)
+- [Wiki](https://github.com/sandipbhuyan/fossology/wiki)
 
 As we have seen in the above picture I have gone through four stages to complete the project
 - Calculate the hash values
