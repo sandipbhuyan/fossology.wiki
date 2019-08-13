@@ -19,4 +19,4 @@ As we have seen in the above picture I have gone through four stages to complete
 - Display the fetched records
  
 ## Calculate the hash values
-
+I was working on this section during my first evaluation. This section deals with the `sha256` calculation of a file. Previously when a package is being uploaded in fossology the `md5` and `sha1` values is being calculated for the files of the package and is being inserted into the `pfile` table by the ununpack agent(**which will run while uploading a package**). My job was to alter the table pfile to add a `pfile_sha256` column in it and  to calculate the `sha256` for each file and stored it in a new column in the same column.
