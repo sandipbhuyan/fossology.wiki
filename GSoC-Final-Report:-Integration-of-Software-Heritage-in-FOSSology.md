@@ -6,7 +6,6 @@ The FOSSology system is a combination of agent runs in series to perform a speci
 In this project, I was working on an agent to integrate the [FOSSology](https://www.fossology.org/) in software Heritage. There were several steps to implement the feature. The total work is divided into four stages. The stages are dependent on each other and the total flow can be understood by the diagram as described below.
 
 ![Images Basic Work flow](https://i.ibb.co/nQ0J6YS/Google-Summer-of-Code-Project-Report.png)
-
 **Basic Details**
 - [Project Report](https://docs.google.com/document/d/1j_ttnXc_D-4CHZHl0jvSciwYWYIo7cAY1R7pzR5nq10/edit?usp=sharing) 
 - [Workflow](https://github.com/sandipbhuyan/fossology/projects/1)
