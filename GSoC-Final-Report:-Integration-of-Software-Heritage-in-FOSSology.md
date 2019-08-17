@@ -182,9 +182,9 @@ In the backend file structure, there were two files(`softwareHeritage-plugin.php
 ![software heritage Agent](https://i.ibb.co/ngTtvRR/Screenshot-from-2019-07-23-19-02-16.png)
 
 **Software Heritage Table**
-![SH table](https://i.ibb.co/Dt21CGW/Screenshot-from-2019-08-17-16-48-34.png)
+![SH table](https://i.ibb.co/Dt21CGW/Screenshot-from-2019-08-17-16-48-34.png)    
 **License List Page**
-![License Table](https://i.ibb.co/jz66Ptv/Screenshot-from-2019-07-23-19-02-58.png)
-**File Infor Page**
-![File Info](https://i.ibb.co/SsdqsDT/Screenshot-from-2019-07-23-18-50-08.png)
+![License Table](https://i.ibb.co/jz66Ptv/Screenshot-from-2019-07-23-19-02-58.png)   
+**File Info Page**
+![File Info](https://i.ibb.co/SsdqsDT/Screenshot-from-2019-07-23-18-50-08.png)  
 
