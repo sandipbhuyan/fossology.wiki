@@ -198,18 +198,18 @@ Apart from the main deliverables above, I also contributed a few other patches.
 # Conclusion
 What tasks were accomplished
 
-|Task                                                       |Planned|Completed|
-|----------------------------------------------------------:|------:|--------:|
-|Calculate the SHA256 value of the files of a package       |yes    |yes      |
-|Make the migration file to insert sha256 for previous files|yes    |yes      |
-|Create the software heritage agent                         |yes    |yes      |
-|Create a database table for software heritage details      |yes    |yes      |
-|Register the agent                                         |yes    |yes      |
-|Run the Agent                                              |yes    |yes      |
-|Redundancy check of the details                            |yes    |yes      |
-|Store the details in software heritage table               |yes    |yes      |
-|Store the license details in license_file table            |yes    |yes      |
-|Display the details fetched from software heritage         |yes    |yes      |
+|Task|Planned|Completed|
+|---:|------:|--------:|
+|Calculate the SHA256 value of the files of a package|yes|yes|
+|Make the migration file to insert sha256 for previous files|yes|yes|
+|Create the software heritage agent|yes|yes|
+|Create a database table for software heritage details|yes|yes|
+|Register the agent|yes|yes|
+|Run the Agent|yes|yes|
+|Redundancy check of the details|yes|yes|
+|Store the details in software heritage table|yes|yes|
+|Store the license details in license_file table|no|yes|
+|Display the details fetched from software heritage|yes|yes|
 
 # Future Work
 Currently, we are not getting the origin value from the software heritage archive. When the software heritage archive makes that data public we need to add that section right after. The work involves adding the api and adding the same functionality.
