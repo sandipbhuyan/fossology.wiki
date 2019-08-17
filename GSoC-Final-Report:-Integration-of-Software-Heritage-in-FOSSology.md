@@ -171,3 +171,20 @@ The agent is being registered using the Agent plugin method as done in the previ
 - [#38f51a](https://github.com/fossology/fossology/pull/1401/commits/38f51a2a869b9d869a3f23318bcdffeda5a909db)
 - [#b9c1fc](https://github.com/fossology/fossology/pull/1401/commits/b9c1fc2b45079222bc287f0656d0a034d7e19876)
 - [#da4806](https://github.com/fossology/fossology/pull/1401/commits/da4806754b0da6acdc25dfbdf73a6fcb19cd9ab8)
+## Displaying the Records
+I was working on this section during my third evaluation. We decided to have a separate view for the data under `software_heritage` section. The basic idea what we have got to display the result like a tabular view like we were doing in the `file-browser` section. The development process of the section includes two steps:-
+- creating the backend file structure
+- creating the frontend file structure
+In the backend file structure, there were two files(`softwareHeritage-plugin.php` and `AjaxSHDetailsBrowser.php`). `softwareHeritagePlugin` is the basic request handlers which calculate basic frontend details like registering the menu, Getting the total number of records in a package, etc. Whereas the `AjaxSHDetailsBrowser` is an API which returns the file tree view along with hash value for each file and license details of each file. The `softwareHeritage.html.twig` display the records whereas `softwareHeritage.js.twig` calls the API and fill the table contains with the help of datatable.js.
+## views
+**Add Software Heritage Agent**
+![Sh agent](https://i.ibb.co/Cvm76Qj/Screenshot-from-2019-07-23-19-01-39.png)
+![software heritage Agent](https://i.ibb.co/ngTtvRR/Screenshot-from-2019-07-23-19-02-16.png)
+
+**Software Heritage Table**
+![SH table](https://i.ibb.co/Dt21CGW/Screenshot-from-2019-08-17-16-48-34.png)
+**License List Page**
+![License Table](https://i.ibb.co/jz66Ptv/Screenshot-from-2019-07-23-19-02-58.png)
+**File Infor Page**
+![File Info](https://i.ibb.co/SsdqsDT/Screenshot-from-2019-07-23-18-50-08.png)
+
