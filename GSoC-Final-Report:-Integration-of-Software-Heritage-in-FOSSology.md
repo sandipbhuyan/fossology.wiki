@@ -197,6 +197,7 @@ Apart from the main deliverables above, I also contributed a few other patches.
 - [#e514dc](https://github.com/fossology/fossology/commit/e514dc6d9f316bec6e25c41ba988848fc8599dca)
 # Conclusion
 What tasks were accomplished
+
 |                         Task                              | Planned | Completed |
 |----------------------------------------------------------:|--------:|----------:|
 |Calculate the SHA256 value of the files of a package       | yes     | yes       |
@@ -209,6 +210,7 @@ What tasks were accomplished
 |Store the details in software heritage table               |  yes    | yes       |
 |Store the license details in license_file table            |  no     | yes       |
 |Display the details fetched from software heritage         |  yes    | yes       |
+
 # Future Work
 Currently, we are not getting the origin value from the software heritage archive. When the software heritage archive makes that data public we need to add that section right after. The work involves adding the api and adding the same functionality.
 # What did I learn from Google Summer of Code
