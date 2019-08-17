@@ -174,8 +174,11 @@ The agent is being registered using the Agent plugin method as done in the previ
 ## Displaying the Records
 I was working on this section during my third evaluation. We decided to have a separate view for the data under `software_heritage` section. The basic idea what we have got to display the result like a tabular view like we were doing in the `file-browser` section. The development process of the section includes two steps:-
 - creating the backend file structure
-- creating the frontend file structure   
+- creating the frontend file structure  
+ 
 In the backend file structure, there were two files(`softwareHeritage-plugin.php` and `AjaxSHDetailsBrowser.php`). `softwareHeritagePlugin` is the basic request handlers which calculate basic frontend details like registering the menu, Getting the total number of records in a package, etc. Whereas the `AjaxSHDetailsBrowser` is an API which returns the file tree view along with hash value for each file and license details of each file. The `softwareHeritage.html.twig` display the records whereas `softwareHeritage.js.twig` calls the API and fill the table contains with the help of datatable.js.
+#### Commits
+- [#1718e2](https://github.com/fossology/fossology/pull/1401/commits/1718e2dd54ea2587fa7d7bfdcfe4db66b82421b5)
 ## views
 **Add Software Heritage Agent**
 ![Sh agent](https://i.ibb.co/Cvm76Qj/Screenshot-from-2019-07-23-19-01-39.png)
@@ -188,3 +191,27 @@ In the backend file structure, there were two files(`softwareHeritage-plugin.php
 **File Info Page**
 ![File Info](https://i.ibb.co/SsdqsDT/Screenshot-from-2019-07-23-18-50-08.png)  
 
+## Additional Contribution
+Apart from the main deliverables above, I also contributed a few other patches.
+- [#e304e4](https://github.com/fossology/fossology/commit/e304e4e39cfd2ef465845321e2226963e5a1d81b)
+- [#e514dc](https://github.com/fossology/fossology/commit/e514dc6d9f316bec6e25c41ba988848fc8599dca)
+# Conclusion
+What tasks were accomplished
+|                         Task                              | Planned | Completed |
+|----------------------------------------------------------:|--------:|----------:|
+|Calculate the SHA256 value of the files of a package       | yes     | yes       |
+|Make the migration file to insert sha256 for previous files|  yes    | yes       |
+|Create the software heritage agent                         |  yes    | yes       |
+|Create a database table for software heritage details      |  yes    | yes       |
+|Register the agent                                         |  yes    | yes       |
+|Run the Agent                                              |  yes    | yes       |
+|Redundancy check of the details                            |  yes    | yes       |
+|Store the details in software heritage table               |  yes    | yes       |
+|Store the license details in license_file table            |  no     | yes       |
+|Display the details fetched from software heritage         |  yes    | yes       |
+# Future Work
+Currently, we are not getting the origin value from the software heritage archive. When the software heritage archive makes that data public we need to add that section right after. The work involves adding the api and adding the same functionality.
+# What did I learn from Google Summer of Code
+- Valuable experience in designing database schemas - denormalizing schemas for performance reasons.
+- I have gained some knowledge about fossology working structure on C language
+- Observed a lot of patterns, styles, conventions, and best practices of development in the real (open-source) world.
