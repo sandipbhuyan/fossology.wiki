@@ -174,7 +174,7 @@ The agent is being registered using the Agent plugin method as done in the previ
 ## Displaying the Records
 I was working on this section during my third evaluation. We decided to have a separate view for the data under `software_heritage` section. The basic idea what we have got to display the result like a tabular view like we were doing in the `file-browser` section. The development process of the section includes two steps:-
 - creating the backend file structure
-- creating the frontend file structure
+- creating the frontend file structure   
 In the backend file structure, there were two files(`softwareHeritage-plugin.php` and `AjaxSHDetailsBrowser.php`). `softwareHeritagePlugin` is the basic request handlers which calculate basic frontend details like registering the menu, Getting the total number of records in a package, etc. Whereas the `AjaxSHDetailsBrowser` is an API which returns the file tree view along with hash value for each file and license details of each file. The `softwareHeritage.html.twig` display the records whereas `softwareHeritage.js.twig` calls the API and fill the table contains with the help of datatable.js.
 ## views
 **Add Software Heritage Agent**
