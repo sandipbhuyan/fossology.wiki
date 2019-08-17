@@ -57,8 +57,6 @@ Foreign-key constraints:
     "software_heritage_pfile_fk_fkey" FOREIGN KEY (pfile_fk) REFERENCES pfile(pfile_pk) ON DELETE CASCADE
 ```
 As you can see here the primary key is `software_heritage_pk`, `pfile_fk` is the foreign key and other two columns `license` and `origin` holds the records from the software heritage. 
-#### Commits
-- [#b807e4](https://github.com/fossology/fossology/pull/1401/commits/b807e4495356061b753918bb67cf25a724635182)
 ## Creating Software Heritage Agent
 This one is the most exciting and the heart of my project. I was working on this section during my second evaluation of GSoC. This feature includes calling the API all the features that the agent is going to perform and various sections like
 - Redundancy check feature
@@ -110,8 +108,6 @@ If the software heritage is returning a `404` HTTP Exception for a record then w
             $this->heartbeat(1);
         }
 ```
-#### Commits
-- [#640d0b](https://github.com/fossology/fossology/pull/1401/commits/640d0bb49e4d7c638f65cd2ce4b3a6ef5dc987a9)
 ### API Calling and Storing Data
 The next step is to get call the API for the files and get the values from `softwareHeritage`. Then Api is being stored in the `agent/softwareHeritage.conf` file. 
 ```
@@ -119,4 +115,59 @@ api[url] = "https://archive.softwareheritage.org"
 api[uri] = "/api/1/content/sha256:"
 api[content] = "/license"
 ```
-We use ```GUZZLEHTTP``` to call the API. The API is called for the files of the package and the result is bing returned for further process. If it is returning 404 HTTP RESPONSE then a blank license array is being returned. and no values is being stored in the databse
+We use ```GUZZLEHTTP``` to call the API. The API is called for the files of the package and the result is bing returned for further process. If it is returning 404 HTTP RESPONSE then a blank license array is being returned. and no values are being stored in the database along with the `license_file` data are getting stored too in the database.
+**API Calling and Data Storing**
+```
+/**
+     * @brief Get the license details from software heritage
+     * @param String $sha256
+     *
+     * @return array
+     */
+    protected function getSoftwareHeritageLicense($sha256)
+    {
+        $client = new Client(['http_errors' => false]);
+        $response = $client->get($this->configuration['api']['url'].$this->configuration['api']['uri'].$sha256.$this->configuration['api']['content']);
+        $statusCode = $response->getStatusCode();
+        if(200 === $statusCode)
+        {
+            $responseContent = json_decode($response->getBody()->getContents(),true);
+            $licenseRecord = $responseContent["facts"][0]["licenses"];
+
+            return $licenseRecord;
+        }
+        else
+        {
+            return [];
+        }
+    }
+
+    /**
+     * @brief Insert the License Details in softwareHeritage table
+     * @param int $pfileId
+     * @param array $licenses
+     * @param int $agentId
+     * @return boolean True if finished
+     */
+    protected function insertSoftwareHeritageRecord($pfileId,$licenses,$agentId)
+    {
+        foreach($licenses as $license)
+        {
+            $this->shDao->setshDetails($pfileId, $license);
+            $l = $this->licenseDao->getLicenseByShortName($license);
+            if($l != NULL)
+            {
+                $this->dbManeger->insertTableRow('license_file',['agent_fk' => $agentId,'pfile_fk' => $pfileId,'rf_fk'=> $l->getId()]);
+            }
+        }
+        return true;
+    }
+```
+### Registering the agent and Basic View
+The agent is being registered using the Agent plugin method as done in the previous agents. Through the `agent-shagent.php` the agent is getting registered and the same is getting reflected in the User Interface. The basic view is being shown in the `license listing` pages, `file-browser` pages. 
+#### Commits
+- [#63cfa7](https://github.com/fossology/fossology/pull/1401/commits/63cfa71ecd231b71585f4fab2959065b7a0e0dfb)
+- [#b807e4](https://github.com/fossology/fossology/pull/1401/commits/b807e4495356061b753918bb67cf25a724635182)
+- [#38f51a](https://github.com/fossology/fossology/pull/1401/commits/38f51a2a869b9d869a3f23318bcdffeda5a909db)
+- [#b9c1fc](https://github.com/fossology/fossology/pull/1401/commits/b9c1fc2b45079222bc287f0656d0a034d7e19876)
+- [#da4806](https://github.com/fossology/fossology/pull/1401/commits/da4806754b0da6acdc25dfbdf73a6fcb19cd9ab8)
