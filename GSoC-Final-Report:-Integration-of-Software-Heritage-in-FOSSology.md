@@ -19,7 +19,7 @@ As we have seen in the above picture I have gone through four stages to complete
 - Display the fetched records
  
 ## Calculate the hash values
-I was working on this section during my first evaluation. This section deals with the `sha256` calculation of a file. Previously when a package is being uploaded in fossology the `md5` and `sha1` values are being calculated for the files of the package and is being inserted into the `pfile` table by the ununpack agent(**which will run while uploading a package**). My job was to alter the table pfile to add a `pfile_sha256` column in it and to calculate the `sha256` for each file and stored it in a new column in the same column. The development phases contain several lines of code changes and database schema alteration along with migration commands to run on the existing data in databases. In `pfile` table of the database, I have added one column named `pfile_sha256`. The structure of the column is:-
+I was working on this section during my first evaluation. This section deals with the `sha256` calculation of a file. Previously when a package is being uploaded in [FOSSology](https://www.fossology.org/ the `md5` and `sha1` values are being calculated for the files of the package and is being inserted into the `pfile` table by the ununpack agent(**which will run while uploading a package**). My job was to alter the table pfile to add a `pfile_sha256` column in it and to calculate the `sha256` for each file and stored it in a new column in the same column. The development phases contain several lines of code changes and database schema alteration along with migration commands to run on the existing data in databases. In `pfile` table of the database, I have added one column named `pfile_sha256`. The structure of the column is:-
 ```
 |column           | Type          |
 |pfile_sha256     | character(64) |
@@ -68,3 +68,55 @@ This one is the most exciting and the heart of my project. I was working on this
 - Registering the agent.
 - Basic Visualization of the data
 Let's discuss in a brief about all the things:
+### Redundancy Check
+If the software heritage is returning a `404` HTTP Exception for a record then we are not inserting that record into `software_heritage` table. The application is made in such a way that a user can run the `softwareHeritage` agent as many time as they want to run. But the `softwareHeritage` agent will run on those files of a package whose records are not in the `software_heritage` table. As a result, the redundancy was reduced back to zero. I have added two sections to make it happen. One is in `SoftwareHeritageDao` and another one in `softwareHeritage` agent. In `SoftwareHeritageDao` `getSoftwareHeritagePfileFk` is taking `uploadId` as a parameter and returning the `pfile ids` of the files of a package whose records are there in `software_heritage` table. In `softwareHeritage` agent we call the API for those files whose records are not there.
+**SoftwareHeritageDao**
+```
+ /**
+  * @brief Get all the pfile_fk stored in software heritage table
+  * @param Integer $uploadId
+  * @return array
+  */
+  public function getSoftwareHeritagePfileFk($uploadId)
+  {
+    $uploadTreeTableName = $this->uploadDao->getUploadtreeTableName($uploadId);
+    $stmt = __METHOD__.$uploadTreeTableName;
+    $sql = "SELECT software_heritage.pfile_fk AS pfile_fk  
+            FROM  $uploadTreeTableName 
+            JOIN software_heritage 
+            ON $uploadTreeTableName.upload_fk = $1 
+            AND software_heritage.pfile_fk = $uploadTreeTableName.pfile_fk";
+    $rows = $this->dbManager->getRows($sql,array($uploadId),$stmt);
+    $results = [];
+    foreach ($rows as $row) {
+        $results[] = $row['pfile_fk'];
+    }
+    return $results;
+  }
+```  
+**softwareHeritageAgent**
+```
+        /*codes*/
+        // Getting the pfile FKs
+        $pfileFks = $this->shDao->getSoftwareHeritagePfileFk($uploadId);
+        /*codes*/
+        foreach(/*codes*/)
+        {
+            // C
+            if(!in_array($pfileDetail['pfile_pk'],$pfileFks))
+            {
+               /*codes*/
+            }
+            $this->heartbeat(1);
+        }
+```
+#### Commits
+- [#640d0b](https://github.com/fossology/fossology/pull/1401/commits/640d0bb49e4d7c638f65cd2ce4b3a6ef5dc987a9)
+### API Calling and Storing Data
+The next step is to get call the API for the files and get the values from `softwareHeritage`. Then Api is being stored in the `agent/softwareHeritage.conf` file. 
+```
+api[url] = "https://archive.softwareheritage.org"
+api[uri] = "/api/1/content/sha256:"
+api[content] = "/license"
+```
+We use ```GUZZLEHTTP``` to call the API. The API is called for the files of the package and the result is bing returned for further process. If it is returning 404 HTTP RESPONSE then a blank license array is being returned. and no values is being stored in the databse
