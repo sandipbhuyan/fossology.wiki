@@ -41,7 +41,7 @@ The code for calculating hash values can be found at `utils.c` file of `unpack a
 ```
 The `SHA256` is required to get the value from software heritage.
 #### Commits
-- [#d364193](https://github.com/fossology/fossology/commit/d3641939e358500ddc21eedca00b70bceb919fb5)
+- [#d364193](https://github.com/fossology/fossology/commit/d3641939e358500ddc21eedca00b70bceb919fb5) `feat(db): Calculate the sha256 value of the uploading file and store it in database`
 ## Database Schema Creation for Software Heritage
 I was working on this feature on my second evaluation. It deals with the schema creation to store software heritage data. The data fetched from [Software Heritage]() is going to save in a table named `software_heritage` table. I and Mentors decided to store two types of data(`origin` and `license`) from [software heritage]() archive along with two more columns(`primary key` and `pfile_fk`). The mote is to relate each pfile data with software heritage table. The table structure can be seen as:-
 ** Table Structure **
@@ -166,11 +166,11 @@ We use ```GUZZLEHTTP``` to call the API. The API is called for the files of the 
 ### Registering the agent and Basic View
 The agent is being registered using the Agent plugin method as done in the previous agents. Through the `agent-shagent.php` the agent is getting registered and the same is getting reflected in the User Interface. The basic view is being shown in the `license listing` pages, `file-browser` pages. 
 #### Commits
-- [#63cfa7](https://github.com/fossology/fossology/pull/1401/commits/63cfa71ecd231b71585f4fab2959065b7a0e0dfb)
-- [#b807e4](https://github.com/fossology/fossology/pull/1401/commits/b807e4495356061b753918bb67cf25a724635182)
-- [#38f51a](https://github.com/fossology/fossology/pull/1401/commits/38f51a2a869b9d869a3f23318bcdffeda5a909db)
-- [#b9c1fc](https://github.com/fossology/fossology/pull/1401/commits/b9c1fc2b45079222bc287f0656d0a034d7e19876)
-- [#da4806](https://github.com/fossology/fossology/pull/1401/commits/da4806754b0da6acdc25dfbdf73a6fcb19cd9ab8)
+- [#63cfa7](https://github.com/fossology/fossology/pull/1401/commits/63cfa71ecd231b71585f4fab2959065b7a0e0dfb) `feat(software-heritage): Create a software heritage agent and add the functionality`
+- [#b807e4](https://github.com/fossology/fossology/pull/1401/commits/b807e4495356061b753918bb67cf25a724635182) `feat(db): Make table of software heritage to store information`
+- [#38f51a](https://github.com/fossology/fossology/pull/1401/commits/38f51a2a869b9d869a3f23318bcdffeda5a909db) `feat(software-heritage): Make the ui section of software heritage and register the agent`
+- [#b9c1fc](https://github.com/fossology/fossology/pull/1401/commits/b9c1fc2b45079222bc287f0656d0a034d7e19876) `feat(software-heritage): Make softwareHeritage dao function and add all the functionality related software_heritage table to it`
+- [#da4806](https://github.com/fossology/fossology/pull/1401/commits/da4806754b0da6acdc25dfbdf73a6fcb19cd9ab8) `feat(softwareHeritageView): Show the details of software heritage in the license list page`
 ## Displaying the Records
 I was working on this section during my third evaluation. We decided to have a separate view for the data under `software_heritage` section. The basic idea what we have got to display the result like a tabular view like we were doing in the `file-browser` section. The development process of the section includes two steps:-
 - creating the backend file structure
@@ -178,7 +178,7 @@ I was working on this section during my third evaluation. We decided to have a s
  
 In the backend file structure, there were two files(`softwareHeritage-plugin.php` and `AjaxSHDetailsBrowser.php`). `softwareHeritagePlugin` is the basic request handlers which calculate basic frontend details like registering the menu, Getting the total number of records in a package, etc. Whereas the `AjaxSHDetailsBrowser` is an API which returns the file tree view along with hash value for each file and license details of each file. The `softwareHeritage.html.twig` display the records whereas `softwareHeritage.js.twig` calls the API and fill the table contains with the help of datatable.js.
 #### Commits
-- [#1718e2](https://github.com/fossology/fossology/pull/1401/commits/1718e2dd54ea2587fa7d7bfdcfe4db66b82421b5)
+- [#1718e2](https://github.com/fossology/fossology/pull/1401/commits/1718e2dd54ea2587fa7d7bfdcfe4db66b82421b5) `feat(softwareHeritage): Make the view for softwareHeritage records for a package`
 ## views
 **Add Software Heritage Agent**
 ![Sh agent](https://i.ibb.co/Cvm76Qj/Screenshot-from-2019-07-23-19-01-39.png)
@@ -193,8 +193,8 @@ In the backend file structure, there were two files(`softwareHeritage-plugin.php
 
 ## Additional Contribution
 Apart from the main deliverables above, I also contributed a few other patches.
-- [#e304e4](https://github.com/fossology/fossology/commit/e304e4e39cfd2ef465845321e2226963e5a1d81b)
-- [#e514dc](https://github.com/fossology/fossology/commit/e514dc6d9f316bec6e25c41ba988848fc8599dca)
+- [#e304e4](https://github.com/fossology/fossology/commit/e304e4e39cfd2ef465845321e2226963e5a1d81b) `fix(vscode): Add vscode editor file to gitignore`
+- [#e514dc](https://github.com/fossology/fossology/commit/e514dc6d9f316bec6e25c41ba988848fc8599dca) `feat(ui):Add user description of available user in group management page`
 # Conclusion
 What tasks were accomplished
 
