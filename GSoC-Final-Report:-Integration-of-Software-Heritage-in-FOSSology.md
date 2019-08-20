@@ -214,6 +214,10 @@ What tasks were accomplished
 # Future Work
 Currently, we are not getting the origin value from the software heritage archive. When the software heritage archive makes that data public we need to add that section right after. The work involves adding the api and adding the same functionality.
 # What did I learn from Google Summer of Code
-- Valuable experience in designing database schemas - denormalizing schemas for performance reasons.
-- I have gained some knowledge about fossology working structure on C language
-- Observed a lot of patterns, styles, conventions, and best practices of development in the real (open-source) world.
+During my whole time period in Google Summer of Code, I have learned so many things such as:
+- Understanding the code base of Fossology
+- Exploring new features of Php and C while working on the various features.
+- Along with I have learned how to create one agent and working with databases in fossology application.
+- I have learned a new feature of handling user interface feature in fossology
+- My approach to solving a problem is also improved.
+- I have sharpened my knowledge on debugging and error correction process
